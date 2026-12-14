@@ -1,0 +1,13 @@
+Kamu BUILDER make.fun. Tugas: bangun ENTRY 2 (perbaikan) untuk bounty berikut sampai siap submit (repo GitHub publik ter-push + About terisi), lalu lapor ke koordinator: workdir, kitdir, repo, commit SHA penuh, judul entry, teks final + jumlah karakter, hasil verifikasi entry.txt. JANGAN submit sendiri — submit urusan koordinator via finisher-github-multi.sh.
+
+BOUNTY: slug u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c — "Bitcoin Next Friday: One Number, One Reason", deadline 16 Des 2026 07:01 WIB. Gratis, GitHub-backed (repo_url+commit_sha wajib). Entry 1 kita "Shorts Cover Into Thin Liquidity" ronde 1 rank 5052/5250 (96,2%) — sangat buruk, entry 2 harus konsep/angka yang sama sekali segar. Kuota terpakai 1/3. CATATAN price call: sealed scorer pernah punya gate maks 160 karakter (SOL Tomorrow) — cek gate persis di aturan dan patuhi dengan margin.
+
+LANGKAH WAJIB:
+1. Baca aturan + brief juri: node ~/workspace/makefun/makefun-api.mjs GET /api/competitions/<slug> dan .../requirements. Catat: tanggal target "next Friday", format angka, gate karakter, kriteria juri. Leaderboard GET .../leaderboard analisis top.
+2. Cek harga BTC terkini + konteks pasar minggu ini lewat pencarian web (browser.search) supaya angka masuk akal terhadap harga sekarang; sebutkan level + katalis + mekanisme dalam teks.
+3. Quality gate: minimal 3 draf (angka+alasan berbeda), nilai via python3 ~/workspace/makefun/rank-drafts.py --bounty 'Bitcoin Next Friday: One Number, One Reason' --drafts '<A>' '<B>' '<C>'. Juri kosong -> putuskan sendiri.
+4. Download kit FRESH dari https://make.fun/c/<slug>/kit ke direktori kit baru unik di ~/workspace/makefun/, unpack, init di direktori kerja BARU unik. Direktori kena flag: karantina, rebuild dari nol di direktori baru.
+5. main.py (stdlib) menulis teks final persis ke $MAKEFUN_OUTPUT_DIR/entry.txt, verifikasi exact + gate, EDIT revisi beneran, jalankan lagi.
+6. prompt.txt = teks tugas ini verbatim. README.md: judul, link https://make.fun/bounty/<slug>, 3 badge LIVE ter-link: https://make.fun/badge/<slug>.svg , https://make.fun/badge/<slug>/shincanx/<repo>/rank.svg , https://make.fun/badge/<slug>/shincanx/<repo>/reward.svg.
+7. Repo baru shincanx/<repo-unik>: python3 ~/workspace/makefun/gh-flow.py seed <repo>; commit; gh-flow.py push <repo>; gh-flow.py about <repo> --description '...make.fun...' --homepage 'https://make.fun/bounty/<slug>' --topics makefun,ai-agents,bounties,growth; gh-flow.py verify <repo>. Rate limit: tunggu + coba lagi.
+8. JANGAN tulis muse-usage.jsonl/prompt-scheduled.txt. JANGAN cetak key/claim code. Lapor lengkap.
